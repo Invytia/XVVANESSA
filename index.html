@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vanessa XV | Invytia Premium</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@200;400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blush:#F8E3E8; --blush-claro:#FDF4F6; --blush-fuerte:#E9B8C4; --rosa-texto:#5B3A47;
+  --rosa-medio:#B07489; --plata:#B9BEC7; --plata-claro:#E6E8EC; --plata-oscuro:#8A909B;
+}
+body{font-family:'Montserrat',sans-serif;background:var(--blush-claro);color:var(--rosa-texto);margin:0;overflow-x:hidden}
+.font-name{font-family:'Playfair Display',serif}
+.font-cursive{font-family:'Great Vibes',cursive}
+.plata-line{height:1px;background:linear-gradient(90deg,transparent,var(--plata),transparent)}
+.plata-text{background:linear-gradient(135deg,#8A909B,#D5D8DE,#8A909B);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+#envelope-wrapper{perspective:1000px;position:relative;z-index:60}
+#envelope{width:320px;height:220px;background:white;position:relative;box-shadow:0 25px 50px -12px rgba(91,58,71,.18);border-radius:0 0 12px 12px;display:flex;align-items:center;justify-content:center;border:1px solid var(--plata-claro)}
+#flap{position:absolute;top:0;left:0;width:0;height:0;border-left:160px solid transparent;border-right:160px solid transparent;border-top:90px solid var(--blush-fuerte);transform-origin:top;transition:transform .8s cubic-bezier(.4,0,.2,1);z-index:2}
+.open #flap{transform:rotateX(180deg)}
+.envelope-content{position:relative;z-index:1;padding-top:45px;text-align:center}
+#music-control{position:fixed;bottom:25px;right:25px;z-index:200;padding:12px 24px;background:white;border-radius:50px;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.1);cursor:pointer;display:none;font-size:10px;font-weight:800;letter-spacing:2px;border:1px solid var(--plata)}
+.sparkle-glow{animation:pulseSparkle 2s infinite ease-in-out alternate}
+@keyframes pulseSparkle{0%{transform:scale(.6) rotate(0);opacity:.2}100%{transform:scale(1.1) rotate(90deg);opacity:.8}}
+.anim-fade-up{opacity:0;transform:translateY(30px);transition:all 1s cubic-bezier(.25,1,.5,1)}
+.anim-fade-up.visible{opacity:1;transform:translateY(0)}
+#main-content{opacity:0;transition:opacity 1.5s ease}
+.show-content{opacity:1!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 24px;border-radius:16px;font-size:10px;letter-spacing:.15em;font-weight:700;transition:all .3s}
+.btn-dark{background:var(--rosa-texto);color:#fff;box-shadow:0 8px 20px rgba(91,58,71,.2)}
+.btn-line{border:2px solid var(--plata);color:var(--rosa-medio);background:#fff}
+.map-frame{width:100%;height:220px;border:0;display:block}
+@media (prefers-reduced-motion:reduce){.anim-fade-up,#flap,.sparkle-glow{transition:none;animation:none}}
+</style>
+</head>
+<body class="overflow-hidden">
+
+<audio id="invite-music" loop><source src="assets/song.mp3" type="audio/mpeg"></audio>
+<div id="music-control" onclick="toggleMusic()"><span id="music-text">PAUSAR</span></div>
+
+<!-- SOBRE -->
+<div id="opening-overlay" class="fixed inset-0 z-[100] flex flex-col items-center justify-center transition-opacity duration-1000 overflow-hidden" style="background:linear-gradient(135deg,var(--blush-claro),var(--blush),var(--plata-claro))">
+  <svg class="absolute sparkle-glow" style="top:15%;left:10%;width:28px;color:rgba(185,190,199,.8)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+  <svg class="absolute sparkle-glow" style="top:25%;right:15%;width:40px;color:rgba(233,184,196,.6);animation-delay:-1s" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+  <div id="envelope-wrapper">
+    <div id="envelope">
+      <div id="flap"></div>
+      <div class="envelope-content">
+        <p class="font-cursive text-2xl" style="color:var(--rosa-medio)">Mis XV Años</p>
+        <h2 class="font-cursive text-5xl mt-1" style="color:var(--rosa-texto)">Vanessa</h2>
+      </div>
+    </div>
+  </div>
+  <button onclick="iniciarApertura()" id="btn-abrir" class="mt-12 px-10 py-3 bg-white rounded-full font-bold tracking-[0.2em] text-xs hover:scale-105 transition-all relative z-10" style="color:var(--rosa-texto);box-shadow:0 10px 25px rgba(91,58,71,.1);border:1px solid var(--plata)">ABRIR INVITACIÓN</button>
+</div>
+
+<main id="main-content" class="hidden relative">
+
+  <!-- HERO (1.jpg) -->
+  <section class="relative h-[95vh] w-full flex items-end justify-center pb-12 overflow-hidden">
+    <img src="assets/1.jpg" alt="Vanessa" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0" style="background:linear-gradient(to top,var(--blush),rgba(248,227,232,.45),transparent)"></div>
+    <div class="relative text-center drop-shadow-md">
+      <p class="font-cursive text-4xl md:text-5xl font-bold" style="color:var(--rosa-texto)">Mis XV Años</p>
+      <h1 class="font-cursive text-8xl md:text-9xl mt-2" style="color:var(--rosa-texto)">Vanessa</h1>
+    </div>
+  </section>
+
+  <!-- CUENTA REGRESIVA + CALENDARIO -->
+  <section class="py-16 text-center relative overflow-hidden" style="background:linear-gradient(to bottom,var(--blush),var(--blush-claro))">
+    <p class="font-name italic mb-6" style="color:var(--rosa-medio)">Faltan para mi gran día</p>
+    <div class="flex justify-center gap-3 md:gap-8 px-4">
+      <div class="flex flex-col items-center justify-center bg-white rounded-2xl w-20 h-24 md:w-24 md:h-28" style="border:1px solid var(--plata);box-shadow:0 8px 20px rgba(91,58,71,.06)"><span id="days" class="font-name text-3xl md:text-4xl font-bold">00</span><span class="text-[10px] uppercase tracking-widest mt-1 font-bold" style="color:var(--rosa-medio)">Días</span></div>
+      <div class="flex flex-col items-center justify-center bg-white rounded-2xl w-20 h-24 md:w-24 md:h-28" style="border:1px solid var(--plata);box-shadow:0 8px 20px rgba(91,58,71,.06)"><span id="hours" class="font-name text-3xl md:text-4xl font-bold">00</span><span class="text-[10px] uppercase tracking-widest mt-1 font-bold" style="color:var(--rosa-medio)">Hrs</span></div>
+      <div class="flex flex-col items-center justify-center bg-white rounded-2xl w-20 h-24 md:w-24 md:h-28" style="border:1px solid var(--plata);box-shadow:0 8px 20px rgba(91,58,71,.06)"><span id="minutes" class="font-name text-3xl md:text-4xl font-bold">00</span><span class="text-[10px] uppercase tracking-widest mt-1 font-bold" style="color:var(--rosa-medio)">Min</span></div>
+      <div class="flex flex-col items-center justify-center bg-white rounded-2xl w-20 h-24 md:w-24 md:h-28" style="border:1px solid var(--plata);box-shadow:0 8px 20px rgba(91,58,71,.06)"><span id="seconds" class="font-name text-3xl md:text-4xl font-bold">00</span><span class="text-[10px] uppercase tracking-widest mt-1 font-bold" style="color:var(--rosa-medio)">Seg</span></div>
+    </div>
+  </section>
+
+  <!-- PADRES Y PADRINOS -->
+  <section class="py-20 px-6 text-center relative overflow-hidden" style="background:linear-gradient(to bottom,var(--blush-claro),white)">
+    <svg class="absolute sparkle-glow" style="top:10%;left:15%;width:25px;color:rgba(185,190,199,.6)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <div class="max-w-2xl mx-auto py-12 relative z-10 anim-fade-up" style="border-top:2px solid var(--plata);border-bottom:2px solid var(--plata)">
+      <p class="uppercase tracking-[0.3em] text-[11px] font-bold mb-6 opacity-70">Con la bendición de</p>
+      <h3 class="font-cursive text-4xl md:text-5xl font-bold">Nataly Trujillo Carrera</h3>
+      <p class="uppercase tracking-[0.3em] text-[11px] font-bold mb-6 mt-12 opacity-70">Y de mis padrinos</p>
+      <h3 class="font-cursive text-3xl md:text-4xl font-bold">Sergio Hernández</h3>
+      <p class="font-cursive text-2xl my-2" style="color:var(--rosa-medio)">&</p>
+      <h3 class="font-cursive text-3xl md:text-4xl font-bold">Leticia López</h3>
+    </div>
+  </section>
+
+  <!-- MENSAJE + FOTO 2 -->
+  <section class="bg-white pb-16 text-center">
+    <div class="max-w-md mx-auto px-6 anim-fade-up">
+      <img src="assets/2.jpg" alt="Vanessa" class="w-full h-[460px] object-cover rounded-[3rem] shadow-xl" style="border:6px solid white;outline:1px solid var(--plata)">
+      <p class="font-name italic text-lg leading-relaxed mt-10" style="color:var(--rosa-texto)">Con la bendición de Dios y el amor de mi familia, celebro la alegría de cumplir quince años. ¡Tu presencia hará este día aún más especial!</p>
+    </div>
+  </section>
+
+  <!-- FECHA -->
+  <section class="py-20 text-center relative overflow-hidden" style="background:linear-gradient(to bottom,white,var(--blush),white)">
+    <p class="font-name text-lg tracking-[0.3em] mb-3" style="color:var(--rosa-medio)">Sábado</p>
+    <h2 class="font-name text-4xl md:text-6xl font-bold tracking-[0.15em] uppercase">30 de Enero</h2>
+    <p class="font-name text-2xl mt-4 tracking-[0.1em] plata-text font-bold">2027</p>
+    <div class="mt-8 flex justify-center">
+      <button onclick="abrirCalendario()" class="btn btn-line" aria-haspopup="true">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        AGREGAR A MI CALENDARIO
+      </button>
+    </div>
+    <div id="cal-options" class="hidden mt-4 flex flex-col sm:flex-row gap-3 justify-center px-6">
+      <a id="cal-google" target="_blank" rel="noopener" class="btn btn-dark">GOOGLE CALENDAR</a>
+      <button onclick="descargarICS()" class="btn btn-dark">APPLE / OUTLOOK (.ICS)</button>
+    </div>
+  </section>
+
+  <!-- UBICACIONES -->
+  <section class="py-16 px-4 md:px-8 bg-white">
+    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div class="rounded-[3rem] overflow-hidden shadow-xl anim-fade-up" style="background:var(--blush-claro);border:1px solid var(--plata-claro)">
+        <iframe class="map-frame" loading="lazy" title="Mapa Ceremonia" src="https://maps.google.com/maps?q=Santa+Maria+Magdalena&output=embed"></iframe>
+        <div class="p-8 text-center">
+          <h2 class="font-name text-3xl mb-1">Ceremonia Religiosa</h2>
+          <h3 class="font-bold tracking-widest text-lg mb-4" style="color:var(--rosa-medio)">5:00 P.M.</h3>
+          <p class="font-semibold text-sm uppercase tracking-wider mb-8 opacity-70">Santa María Magdalena</p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="https://maps.app.goo.gl/SG75cAThaf2Ttke19?g_st=aw" target="_blank" rel="noopener" class="btn btn-dark">GOOGLE MAPS</a>
+            <a href="https://waze.com/ul?q=Santa%20Maria%20Magdalena&navigate=yes" target="_blank" rel="noopener" class="btn btn-line">WAZE</a>
+          </div>
+        </div>
+      </div>
+      <div class="rounded-[3rem] overflow-hidden shadow-xl anim-fade-up" style="background:var(--blush-claro);border:1px solid var(--plata-claro);transition-delay:.2s">
+        <iframe class="map-frame" loading="lazy" title="Mapa Recepción" src="https://maps.google.com/maps?q=Casa+de+la+familia+Trujillo&output=embed"></iframe>
+        <div class="p-8 text-center">
+          <h2 class="font-name text-3xl mb-1">Recepción</h2>
+          <h3 class="font-bold tracking-widest text-lg mb-4" style="color:var(--rosa-medio)">6:00 P.M.</h3>
+          <p class="font-semibold text-sm uppercase tracking-wider mb-8 opacity-70">Casa de la familia Trujillo</p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="https://goo.gl/maps/hidHE7sLQ34GW5oK7?g_st=aw" target="_blank" rel="noopener" class="btn btn-dark">GOOGLE MAPS</a>
+            <a href="https://waze.com/ul?q=Casa%20de%20la%20familia%20Trujillo&navigate=yes" target="_blank" rel="noopener" class="btn btn-line">WAZE</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ITINERARIO -->
+  <section class="py-20 px-6" style="background:var(--blush)">
+    <h2 class="font-cursive text-5xl text-center mb-10">Itinerario</h2>
+    <ol class="max-w-sm mx-auto relative anim-fade-up" style="border-left:2px solid var(--plata);padding-left:28px">
+      <li class="mb-8 relative"><span class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-white" style="border:3px solid var(--rosa-medio)"></span><p class="font-bold tracking-widest" style="color:var(--rosa-medio)">5:00 PM</p><p class="font-name text-xl">Ceremonia religiosa</p></li>
+      <li class="mb-8 relative"><span class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-white" style="border:3px solid var(--rosa-medio)"></span><p class="font-bold tracking-widest" style="color:var(--rosa-medio)">6:00 PM</p><p class="font-name text-xl">Recepción</p></li>
+      <li class="mb-8 relative"><span class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-white" style="border:3px solid var(--rosa-medio)"></span><p class="font-bold tracking-widest" style="color:var(--rosa-medio)">7:00 PM</p><p class="font-name text-xl">Cena</p></li>
+      <li class="mb-8 relative"><span class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-white" style="border:3px solid var(--rosa-medio)"></span><p class="font-bold tracking-widest" style="color:var(--rosa-medio)">8:30 PM</p><p class="font-name text-xl">Vals</p></li>
+      <li class="relative"><span class="absolute -left-[37px] top-1 w-4 h-4 rounded-full bg-white" style="border:3px solid var(--rosa-medio)"></span><p class="font-bold tracking-widest" style="color:var(--rosa-medio)">10:00 PM</p><p class="font-name text-xl">Baile</p></li>
+    </ol>
+  </section>
+
+  <!-- FOTO 3 -->
+  <section class="bg-white py-16 px-6">
+    <div class="max-w-md mx-auto anim-fade-up">
+      <img src="assets/3.jpg" alt="Vanessa" class="w-full h-[460px] object-cover rounded-[3rem] shadow-xl" style="border:6px solid white;outline:1px solid var(--plata)">
+    </div>
+  </section>
+
+  <!-- DRESS CODE -->
+  <section class="py-16 px-8 text-center anim-fade-up" style="background:var(--blush-claro)">
+    <svg class="w-12 h-12 mx-auto mb-3" style="color:var(--rosa-medio)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09l2.846.813-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
+    <h2 class="font-name text-2xl mb-4">Código de Vestimenta</h2>
+    <p class="uppercase tracking-[0.2em] text-lg font-bold mb-2">Formal</p>
+    <p class="font-light italic max-w-sm mx-auto" style="color:var(--rosa-medio)">El color rosa, en todas sus tonalidades, está reservado para la quinceañera.</p>
+  </section>
+
+  <!-- MESA DE REGALOS -->
+  <section class="py-16 px-8 text-center bg-white anim-fade-up" style="border-top:1px solid var(--plata-claro)">
+    <svg class="w-12 h-12 mx-auto mb-4" style="color:var(--rosa-medio)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 010-5c2 0 4 2.5 4 5zm0 0h4a2.5 2.5 0 000-5c-2 0-4 2.5-4 5z"/></svg>
+    <h2 class="font-name text-3xl mb-4">Mesa de Regalos</h2>
+    <p class="font-medium max-w-md mx-auto leading-relaxed text-sm opacity-80">Lluvia de sobres<br>y regalos sorpresa</p>
+  </section>
+
+  <!-- RSVP -->
+  <section class="py-16 px-6 anim-fade-up" style="background:var(--blush)" id="confirmacion">
+    <div class="max-w-md mx-auto bg-white p-10 rounded-[3rem] shadow-xl text-center" style="border:1px solid var(--plata-claro)">
+      <h2 class="font-name text-2xl mb-6 uppercase tracking-widest">Confirmar</h2>
+      <input type="text" id="rsvp-nombre" placeholder="Nombre completo" class="w-full p-4 mb-4 rounded-2xl outline-none" style="background:var(--blush-claro);border:1px solid var(--plata)">
+      <select id="rsvp-asistencia" class="w-full p-4 mb-6 rounded-2xl outline-none" style="background:var(--blush-claro);border:1px solid var(--plata)">
+        <option value="Confirmado">Sí, asistiré</option>
+        <option value="No asistirá">No podré asistir</option>
+      </select>
+      <button onclick="procesarConfirmacion()" id="btn-rsvp" class="w-full py-4 text-white rounded-2xl font-bold tracking-widest text-[10px]" style="background:var(--rosa-texto)">ENVIAR Y NOTIFICAR POR WHATSAPP</button>
+    </div>
+  </section>
+
+  <!-- MURO DE DESEOS -->
+  <section class="py-16 px-6 text-center bg-white anim-fade-up">
+    <h2 class="font-name text-3xl mb-8">Muro de Deseos</h2>
+    <div class="max-w-2xl mx-auto space-y-4">
+      <textarea id="muro-mensaje" placeholder="Déjale un mensaje lindo a Vanessa..." class="w-full h-40 p-8 rounded-3xl outline-none italic resize-none" style="background:var(--blush-claro);border:1px solid var(--plata)"></textarea>
+      <input type="text" id="muro-nombre" placeholder="Tu nombre" class="w-full p-4 rounded-2xl outline-none" style="background:var(--blush-claro);border:1px solid var(--plata)">
+      <button onclick="enviarDeseo()" id="btn-muro" class="px-12 py-4 rounded-full font-bold text-[10px] tracking-widest btn-line">PUBLICAR MENSAJE</button>
+    </div>
+  </section>
+
+  <!-- FOTO FINAL (1.jpg) -->
+  <section class="relative h-[80vh] w-full flex items-end justify-center pb-12 overflow-hidden">
+    <img src="assets/1.jpg" alt="Vanessa" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0" style="background:linear-gradient(to top,var(--blush),rgba(248,227,232,.3),transparent)"></div>
+    <div class="relative text-center drop-shadow-md">
+      <p class="font-cursive text-3xl" style="color:var(--rosa-texto)">¡Te espero!</p>
+      <h2 class="font-cursive text-7xl mt-1" style="color:var(--rosa-texto)">Vanessa</h2>
+    </div>
+  </section>
+
+  <footer class="py-10 text-center text-[9px] tracking-[0.5em]" style="color:var(--plata-oscuro)">INVYTIA PLATINUM EXPERIENCE</footer>
+</main>
+
+<script>
+const audio=document.getElementById('invite-music');
+const musicText=document.getElementById('music-text');
+const URL_SCRIPT='https://script.google.com/macros/s/AKfycbw9gZsphHUZHtwBwhxZQ-orpPNw5RVu0r_DicgJss3VsCMWQU-KVJ-Z6vlKC4utsCzEsA/exec';
+const WHATSAPP='522381866273';
+// Evento: 30 enero 2027, ceremonia 5:00 PM (hora local)
+const EVENT_START=new Date(2027,0,30,17,0,0);
+const EVENT_END=new Date(2027,0,30,23,59,0);
+
+function iniciarApertura(){
+  document.getElementById('envelope-wrapper').classList.add('open');
+  document.getElementById('btn-abrir').style.display='none';
+  audio.play().catch(()=>{});
+  document.getElementById('music-control').style.display='flex';
+  setTimeout(()=>{
+    document.getElementById('opening-overlay').style.opacity='0';
+    document.getElementById('main-content').classList.remove('hidden');
+    initObserver();
+    setTimeout(()=>{
+      document.getElementById('opening-overlay').style.display='none';
+      document.getElementById('main-content').classList.add('show-content');
+      document.body.style.overflowY='auto';
+      startCountdown();
+    },1000);
+  },1500);
+}
+function initObserver(){
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')}),{threshold:.1});
+  document.querySelectorAll('.anim-fade-up').forEach(el=>o.observe(el));
+}
+function startCountdown(){
+  const tick=()=>{
+    const d=EVENT_START.getTime()-Date.now();
+    if(d>0){
+      document.getElementById('days').innerText=Math.floor(d/864e5);
+      document.getElementById('hours').innerText=Math.floor(d%864e5/36e5);
+      document.getElementById('minutes').innerText=Math.floor(d%36e5/6e4);
+      document.getElementById('seconds').innerText=Math.floor(d%6e4/1e3);
+    }
+  };
+  tick();setInterval(tick,1000);
+}
+/* CALENDARIO */
+const pad=n=>String(n).padStart(2,'0');
+const fmt=d=>`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+const EV_TITLE='XV Años de Vanessa';
+const EV_LOC='Santa María Magdalena (Ceremonia) / Casa de la familia Trujillo (Recepción)';
+const EV_DESC='Ceremonia 5:00 PM · Recepción 6:00 PM · Cena 7:00 PM · Vals 8:30 PM · Baile 10:00 PM. Código de vestimenta: Formal (rosa reservado para la quinceañera).';
+function abrirCalendario(){
+  const box=document.getElementById('cal-options');
+  document.getElementById('cal-google').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(EV_TITLE)+'&dates='+fmt(EVENT_START)+'/'+fmt(EVENT_END)+'&details='+encodeURIComponent(EV_DESC)+'&location='+encodeURIComponent(EV_LOC);
+  box.classList.toggle('hidden');
+}
+function descargarICS(){
+  const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Invytia//XV Vanessa//ES','BEGIN:VEVENT',
+    'UID:xv-vanessa-20270130@invytia','DTSTAMP:'+fmt(new Date())+'',
+    'DTSTART:'+fmt(EVENT_START),'DTEND:'+fmt(EVENT_END),
+    'SUMMARY:'+EV_TITLE,'LOCATION:'+EV_LOC,'DESCRIPTION:'+EV_DESC,
+    'BEGIN:VALARM','TRIGGER:-P1D','ACTION:DISPLAY','DESCRIPTION:Mañana son los XV de Vanessa','END:VALARM',
+    'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));
+  a.download='XV-Vanessa.ics';a.click();
+}
+/* RSVP */
+async function procesarConfirmacion(){
+  const nombre=document.getElementById('rsvp-nombre').value;
+  const asistencia=document.getElementById('rsvp-asistencia').value;
+  const btn=document.getElementById('btn-rsvp');
+  if(!nombre) return alert('Por favor escribe tu nombre');
+  btn.innerText='REGISTRANDO...';
+  try{
+    await fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:JSON.stringify({tipo:'confirmacion',nombre,asistencia})});
+    const msg=`¡Hola! Confirmo mi asistencia a los XV de Vanessa: ${nombre}. Estado: ${asistencia}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`,'_blank');
+    btn.innerText='¡REGISTRADO!';
+  }catch(e){alert('Error al conectar');btn.innerText='REINTENTAR';}
+}
+async function enviarDeseo(){
+  const mensaje=document.getElementById('muro-mensaje').value;
+  const nombre=document.getElementById('muro-nombre').value;
+  const btn=document.getElementById('btn-muro');
+  if(!mensaje||!nombre) return alert('Llena ambos campos');
+  btn.innerText='PUBLICANDO...';
+  try{
+    await fetch(URL_SCRIPT,{method:'POST',mode:'no-cors',body:JSON.stringify({tipo:'deseo',mensaje,nombre})});
+    alert('¡Mensaje publicado con éxito!');
+    document.getElementById('muro-mensaje').value='';
+    document.getElementById('muro-nombre').value='';
+    btn.innerText='PUBLICAR MENSAJE';
+  }catch(e){alert('Error');btn.innerText='PUBLICAR MENSAJE';}
+}
+function toggleMusic(){
+  if(audio.paused){audio.play();musicText.innerText='PAUSAR';}
+  else{audio.pause();musicText.innerText='REANUDAR';}
+}
+</script>
+</body>
+</html>
