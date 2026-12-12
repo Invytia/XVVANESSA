@@ -32,7 +32,7 @@ body{font-family:'Montserrat',sans-serif;background:var(--blush-claro);color:var
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:16px 24px;border-radius:16px;font-size:10px;letter-spacing:.15em;font-weight:700;transition:all .3s}
 .btn-dark{background:var(--rosa-texto);color:#fff;box-shadow:0 8px 20px rgba(91,58,71,.2)}
 .btn-line{border:2px solid var(--plata);color:var(--rosa-medio);background:#fff}
-.map-frame{width:100%;height:220px;border:0;display:block}
+.lugar-img{width:100%;height:220px;object-fit:cover;display:block}
 @media (prefers-reduced-motion:reduce){.anim-fade-up,#flap,.sparkle-glow{transition:none;animation:none}}
 </style>
 </head>
@@ -84,12 +84,12 @@ body{font-family:'Montserrat',sans-serif;background:var(--blush-claro);color:var
   <section class="py-20 px-6 text-center relative overflow-hidden" style="background:linear-gradient(to bottom,var(--blush-claro),white)">
     <svg class="absolute sparkle-glow" style="top:10%;left:15%;width:25px;color:rgba(185,190,199,.6)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
     <div class="max-w-2xl mx-auto py-12 relative z-10 anim-fade-up" style="border-top:2px solid var(--plata);border-bottom:2px solid var(--plata)">
-      <p class="uppercase tracking-[0.3em] text-[11px] font-bold mb-6 opacity-70">Con la bendición de</p>
+      <p class="uppercase tracking-[0.3em] text-[11px] font-bold mb-6 opacity-70">En compañía de mi madre</p>
       <h3 class="font-cursive text-4xl md:text-5xl font-bold">Nataly Trujillo Carrera</h3>
       <p class="uppercase tracking-[0.3em] text-[11px] font-bold mb-6 mt-12 opacity-70">Y de mis padrinos</p>
-      <h3 class="font-cursive text-3xl md:text-4xl font-bold">Sergio Hernández</h3>
+      <h3 class="font-cursive text-3xl md:text-4xl font-bold">Sergio Hernández Sánchez</h3>
       <p class="font-cursive text-2xl my-2" style="color:var(--rosa-medio)">&</p>
-      <h3 class="font-cursive text-3xl md:text-4xl font-bold">Leticia López</h3>
+      <h3 class="font-cursive text-3xl md:text-4xl font-bold">Leticia López Trujillo</h3>
     </div>
   </section>
 
@@ -122,7 +122,7 @@ body{font-family:'Montserrat',sans-serif;background:var(--blush-claro);color:var
   <section class="py-16 px-4 md:px-8 bg-white">
     <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
       <div class="rounded-[3rem] overflow-hidden shadow-xl anim-fade-up" style="background:var(--blush-claro);border:1px solid var(--plata-claro)">
-        <iframe class="map-frame" loading="lazy" title="Mapa Ceremonia" src="https://maps.google.com/maps?q=Santa+Maria+Magdalena&output=embed"></iframe>
+        <img class="lugar-img" loading="lazy" src="assets/ceremonia.jpg" alt="Ceremonia Religiosa">
         <div class="p-8 text-center">
           <h2 class="font-name text-3xl mb-1">Ceremonia Religiosa</h2>
           <h3 class="font-bold tracking-widest text-lg mb-4" style="color:var(--rosa-medio)">5:00 P.M.</h3>
@@ -134,7 +134,7 @@ body{font-family:'Montserrat',sans-serif;background:var(--blush-claro);color:var
         </div>
       </div>
       <div class="rounded-[3rem] overflow-hidden shadow-xl anim-fade-up" style="background:var(--blush-claro);border:1px solid var(--plata-claro);transition-delay:.2s">
-        <iframe class="map-frame" loading="lazy" title="Mapa Recepción" src="https://maps.google.com/maps?q=Casa+de+la+familia+Trujillo&output=embed"></iframe>
+        <img class="lugar-img" loading="lazy" src="assets/recepcion.jpg" alt="Recepción">
         <div class="p-8 text-center">
           <h2 class="font-name text-3xl mb-1">Recepción</h2>
           <h3 class="font-bold tracking-widest text-lg mb-4" style="color:var(--rosa-medio)">6:00 P.M.</h3>
@@ -167,12 +167,22 @@ body{font-family:'Montserrat',sans-serif;background:var(--blush-claro);color:var
     </div>
   </section>
 
+  <!-- MENSAJE CUENTO DE HADAS -->
+  <section class="py-20 px-8 text-center relative overflow-hidden" style="background:linear-gradient(to bottom,white,var(--blush-claro))">
+    <svg class="absolute sparkle-glow" style="top:12%;right:12%;width:26px;color:rgba(185,190,199,.7)" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"/></svg>
+    <div class="max-w-md mx-auto relative z-10 anim-fade-up">
+      <div class="plata-line mb-10"></div>
+      <p class="font-name italic text-lg leading-relaxed" style="color:var(--rosa-texto)">Como en los cuentos de hadas, este día marca el inicio de un nuevo y maravilloso capítulo en mi vida. Gracias por ser parte de mi historia, por llenar mi mundo de luz y por acompañarme en esta noche mágica que guardaré por siempre en mi corazón.</p>
+      <div class="plata-line mt-10"></div>
+    </div>
+  </section>
+
   <!-- DRESS CODE -->
   <section class="py-16 px-8 text-center anim-fade-up" style="background:var(--blush-claro)">
     <svg class="w-12 h-12 mx-auto mb-3" style="color:var(--rosa-medio)" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09l2.846.813-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.456 2.456L21.75 6l-1.035.259a3.375 3.375 0 00-2.456 2.456z"/></svg>
     <h2 class="font-name text-2xl mb-4">Código de Vestimenta</h2>
     <p class="uppercase tracking-[0.2em] text-lg font-bold mb-2">Formal</p>
-    <p class="font-light italic max-w-sm mx-auto" style="color:var(--rosa-medio)">El color rosa, en todas sus tonalidades, está reservado para la quinceañera.</p>
+    <p class="font-light italic max-w-sm mx-auto" style="color:var(--rosa-medio)">Para mantener la magia de la noche, se solicita amablemente reservar el color rosa exclusivamente para la quinceañera.</p>
   </section>
 
   <!-- MESA DE REGALOS -->
